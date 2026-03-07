@@ -1,0 +1,40 @@
+<html xml:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Resturant Lists</title>
+</head>
+
+<body>
+
+ <table border="1">
+     <tr>
+         <th>id</th>
+         <th>name</th>
+         <th>location</th>
+         <th>rating</th>
+         <th>cuisine</th>
+         <th>action</th>
+
+
+
+
+     </tr>
+
+     <tr th:each="restaurant : ${ListResturants}">
+       <td th:text="${restaurant.id}"></td>
+         <td th:text="${restaurant.name}"></td>
+            <td th:text="${restaurant.location}"></td>
+                <td th:text="${restaurant.rating}"></td>
+                    <td th:text="${restaurant.cuisine}"></td>
+
+         <td>
+                <a th:href = "@{'/edit/'+   {$restaurant.id}}">Edit</a>
+                <a th:href = "@{'/delete/'+ {$restaurant.id}}">Delete</a>
+
+
+         </td>
+
+ </table>
+
+</body>
+
+</html>
